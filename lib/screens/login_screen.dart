@@ -11,13 +11,21 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Noelingo',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color.fromARGB(255, 113, 47, 168),
         ),
       ),
-      home: const Scaffold(body: SafeArea(child: LoginScreen())),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const LoginScreen(),
+        '/home': (context) => const HomeScreen(),
+        // Later when I build the quiz and flashcard screens, I'll add them here
+        // '/quiz': (context) => const QuizScreen(),
+        // '/flashcards': (context) => const FlashcardScreen(),
+      },
     );
   }
 }
@@ -27,29 +35,38 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
-            SizedBox(height: 40),
-            Text(
-              "Noelingo",
-              style: TextStyle(
-                fontSize: 36,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 2,
+    return Scaffold(
+      backgroundColor: const Color.fromARGB(
+        255,
+        113,
+        47,
+        168,
+      ), // optional purple
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              SizedBox(height: 40),
+              Text(
+                "Noelingo",
+                style: TextStyle(
+                  fontSize: 36,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 2,
+                  color: Colors.white, // fix visibility
+                ),
               ),
-            ),
-            SizedBox(height: 10),
-            Text(
-              "Learn French the cool way",
-              style: TextStyle(color: Colors.grey),
-            ),
-            SizedBox(height: 30),
-            UserSignUpForm(),
-          ],
+              SizedBox(height: 10),
+              Text(
+                "Learn French the cool way",
+                style: TextStyle(color: Colors.white70, fontSize: 28),
+              ),
+              SizedBox(height: 30),
+              UserSignUpForm(),
+            ],
+          ),
         ),
       ),
     );
@@ -150,12 +167,7 @@ class _UserSignUpFormState extends State<UserSignUpForm> {
                         ),
                       );
 
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const HomeScreen(),
-                        ),
-                      );
+                      Navigator.pushReplacementNamed(context, '/home');
 
                       _formKey.currentState!.reset();
                       _usernameController.clear();
