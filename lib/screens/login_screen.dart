@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:french_learning_language/screens/home_screen.dart';
+import 'package:french_learning_language/screens/flashcard_screen.dart';
 
 void main() {
   runApp(const MainApp());
@@ -24,7 +25,7 @@ class MainApp extends StatelessWidget {
         '/home': (context) => const HomeScreen(),
         // Later when I build the quiz and flashcard screens, I'll add them here
         // '/quiz': (context) => const QuizScreen(),
-        // '/flashcards': (context) => const FlashcardScreen(),
+        '/flashcards': (context) => const FlashcardScreen(),
       },
     );
   }

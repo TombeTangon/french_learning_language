@@ -36,6 +36,7 @@ class HomeScreen extends StatelessWidget {
               child: FilledButton(
                 onPressed: () {
                   // TODO: Navigate to Flashcards
+                  Navigator.pushNamed(context, '/flashcards');
                 },
                 child: const Text("Flashcards"),
               ),
