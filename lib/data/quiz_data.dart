@@ -16,4 +16,22 @@ final List<Question> questions = [
     options: ["banane", "pomme", "orange", "raisin"],
     correctAnswer: "pomme",
   ),
+
+  Question(
+    questionText: "What is 'thank you' in French?",
+    options: ["merci", "s'il vous plaît", "bonjour", "au revoir"],
+    correctAnswer: "merci",
+  ),
+  Question(
+    questionText: "What is 'goodbye' in French?",
+    options: ["bonjour", "au revoir", "merci", "s'il vous plaît"],
+    correctAnswer: "au revoir",
+  ),
+  Question(
+    questionText: "What is 'please' in French?",
+    options: ["merci", "s'il vous plaît", "bonjour", "au revoir"],
+    correctAnswer: "s'il vous plaît",
+  ),
+
+  // Add more questions as needed from FlashcardData
 ];
