@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:french_learning_language/screens/home_screen.dart';
 import 'package:french_learning_language/screens/flashcard_screen.dart';
 import 'package:french_learning_language/screens/quiz_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   runApp(const MainApp());
@@ -20,11 +21,29 @@ class MainApp extends StatelessWidget {
           seedColor: const Color.fromARGB(255, 113, 47, 168),
         ),
       ),
-      initialRoute: '/',
+
+      home: FutureBuilder(
+        future: SharedPreferences.getInstance(),
+        builder: (context, snapshot) {
+          if (!snapshot.hasData) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+
+          final prefs = snapshot.data!;
+          final username = prefs.getString('username');
+
+          if (username != null && username.isNotEmpty) {
+            return const HomeScreen();
+          } else {
+            return const LoginScreen();
+          }
+        },
+      ),
+
       routes: {
-        '/': (context) => const LoginScreen(),
         '/home': (context) => const HomeScreen(),
-        // Later when I build the quiz and flashcard screens, I'll add them here
         '/quiz': (context) => const QuizScreen(),
         '/flashcards': (context) => const FlashcardScreen(),
       },
@@ -38,12 +57,7 @@ class LoginScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(
-        255,
-        113,
-        47,
-        168,
-      ), // optional purple
+      backgroundColor: const Color.fromARGB(255, 113, 47, 168),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
@@ -57,7 +71,7 @@ class LoginScreen extends StatelessWidget {
                   fontSize: 36,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 2,
-                  color: Colors.white, // fix visibility
+                  color: Colors.white,
                 ),
               ),
               SizedBox(height: 10),
@@ -155,12 +169,17 @@ class _UserSignUpFormState extends State<UserSignUpForm> {
               ),
               const SizedBox(height: 25),
 
-              // Button
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  onPressed: () {
+                  onPressed: () async {
                     if (_formKey.currentState!.validate()) {
+                      final prefs = await SharedPreferences.getInstance();
+                      await prefs.setString(
+                        'username',
+                        _usernameController.text,
+                      );
+
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(
@@ -168,7 +187,6 @@ class _UserSignUpFormState extends State<UserSignUpForm> {
                           ),
                         ),
                       );
-
                       Navigator.pushReplacementNamed(context, '/home');
 
                       _formKey.currentState!.reset();
@@ -177,7 +195,7 @@ class _UserSignUpFormState extends State<UserSignUpForm> {
                       _password2Controller.clear();
                     }
                   },
-                  child: const Text("Sign Up"),
+                  child: const Text("Sign In / Up"),
                 ),
               ),
             ],

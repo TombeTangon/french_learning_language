@@ -1,49 +1,60 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:french_learning_language/widgets/home_widget.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  String username = "";
+
+  @override
+  void initState() {
+    super.initState();
+    loadUsername();
+  }
+
+  void loadUsername() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    if (!mounted) return;
+
+    setState(() {
+      username = prefs.getString('username') ?? "";
+    });
+  }
+
+  Future<void> signOut() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('username');
+
+    if (!mounted) return;
+
+    Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Noelingo")),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              "Welcome to Noelingo!",
-              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-            ),
-
-            const SizedBox(height: 40),
-
-            SizedBox(
-              height: 45,
-              child: FilledButton(
-                onPressed: () {
-                  // TODO: Navigate to Quiz
-                  Navigator.pushNamed(context, '/quiz');
-                },
-                child: const Text("Start Quiz"),
-              ),
-            ),
-
-            const SizedBox(height: 20),
-
-            SizedBox(
-              height: 45,
-              child: FilledButton(
-                onPressed: () {
-                  // TODO: Navigate to Flashcards
-                  Navigator.pushNamed(context, '/flashcards');
-                },
-                child: const Text("Flashcards"),
-              ),
-            ),
-          ],
-        ),
+      appBar: AppBar(
+        title: const Text("Noelingo"),
+        centerTitle: true,
+        actions: [
+          IconButton(icon: const Icon(Icons.logout), onPressed: signOut),
+        ],
+      ),
+      body: HomeWidget(
+        username: username,
+        onQuizPressed: () {
+          Navigator.pushNamed(context, '/quiz');
+        },
+        onFlashcardsPressed: () {
+          Navigator.pushNamed(context, '/flashcards');
+        },
       ),
     );
   }
